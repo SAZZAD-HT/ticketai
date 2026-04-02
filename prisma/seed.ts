@@ -1,7 +1,9 @@
 import { PrismaClient, Role, Category, Priority, Status } from "../app/generated/prisma/client";
+import { PrismaPg } from "@prisma/adapter-pg";
 import bcrypt from "bcryptjs";
 
-const db = new PrismaClient({ accelerateUrl: process.env.DATABASE_URL! });
+const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL! });
+const db = new PrismaClient({ adapter });
 
 async function main() {
   const hash = (p: string) => bcrypt.hash(p, 10);
