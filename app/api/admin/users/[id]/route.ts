@@ -14,6 +14,9 @@ export async function PATCH(
   }
   const { id } = await params;
   const { role } = await req.json();
+  if (!Object.values(Role).includes(role)) {
+    return NextResponse.json({ error: "Invalid role" }, { status: 400 });
+  }
   const user = await db.user.update({
     where: { id },
     data: { role: role as Role },

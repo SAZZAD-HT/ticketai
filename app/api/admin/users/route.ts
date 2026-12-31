@@ -23,8 +23,17 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
   const { name, email, password, role } = await req.json();
-  if (!name || !email || !password || !role) {
+  if (
+    typeof name !== "string" || typeof email !== "string" || typeof password !== "string" ||
+    !name || !email || !password || !role
+  ) {
     return NextResponse.json({ error: "Missing fields" }, { status: 400 });
+  }
+  if (!Object.values(Role).includes(role)) {
+    return NextResponse.json({ error: "Invalid role" }, { status: 400 });
+  }
+  if (password.length < 8) {
+    return NextResponse.json({ error: "Password must be at least 8 characters" }, { status: 400 });
   }
   const existing = await db.user.findUnique({ where: { email } });
   if (existing) return NextResponse.json({ error: "Email in use" }, { status: 409 });

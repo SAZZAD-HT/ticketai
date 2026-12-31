@@ -6,38 +6,43 @@ const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL! });
 const db = new PrismaClient({ adapter });
 
 async function main() {
+  // Demo accounts include an admin, so the password must never be a public default.
+  const seedPassword = process.env.SEED_PASSWORD;
+  if (!seedPassword || seedPassword.length < 12) {
+    throw new Error("Set SEED_PASSWORD (at least 12 characters) before seeding.");
+  }
   const hash = (p: string) => bcrypt.hash(p, 10);
 
   // Users
   const admin = await db.user.upsert({
     where: { email: "admin@ticketai.com" },
     update: {},
-    create: { name: "Alice Admin", email: "admin@ticketai.com", password: await hash("password123"), role: Role.ADMIN },
+    create: { name: "Alice Admin", email: "admin@ticketai.com", password: await hash(seedPassword), role: Role.ADMIN },
   });
   const supervisor = await db.user.upsert({
     where: { email: "supervisor@ticketai.com" },
     update: {},
-    create: { name: "Sam Supervisor", email: "supervisor@ticketai.com", password: await hash("password123"), role: Role.SUPERVISOR },
+    create: { name: "Sam Supervisor", email: "supervisor@ticketai.com", password: await hash(seedPassword), role: Role.SUPERVISOR },
   });
   const agent1 = await db.user.upsert({
     where: { email: "agent1@ticketai.com" },
     update: {},
-    create: { name: "Andy Agent", email: "agent1@ticketai.com", password: await hash("password123"), role: Role.AGENT },
+    create: { name: "Andy Agent", email: "agent1@ticketai.com", password: await hash(seedPassword), role: Role.AGENT },
   });
   const agent2 = await db.user.upsert({
     where: { email: "agent2@ticketai.com" },
     update: {},
-    create: { name: "Betty Agent", email: "agent2@ticketai.com", password: await hash("password123"), role: Role.AGENT },
+    create: { name: "Betty Agent", email: "agent2@ticketai.com", password: await hash(seedPassword), role: Role.AGENT },
   });
   const customer1 = await db.user.upsert({
     where: { email: "customer1@ticketai.com" },
     update: {},
-    create: { name: "Chris Customer", email: "customer1@ticketai.com", password: await hash("password123"), role: Role.CUSTOMER },
+    create: { name: "Chris Customer", email: "customer1@ticketai.com", password: await hash(seedPassword), role: Role.CUSTOMER },
   });
   const customer2 = await db.user.upsert({
     where: { email: "customer2@ticketai.com" },
     update: {},
-    create: { name: "Diana Customer", email: "customer2@ticketai.com", password: await hash("password123"), role: Role.CUSTOMER },
+    create: { name: "Diana Customer", email: "customer2@ticketai.com", password: await hash(seedPassword), role: Role.CUSTOMER },
   });
 
   // Tickets
@@ -70,7 +75,7 @@ async function main() {
   }
 
   console.log("✅ Seed complete");
-  console.log("Accounts (all passwords: password123):");
+  console.log("Accounts (password: your SEED_PASSWORD value):");
   console.log("  admin@ticketai.com        — Admin");
   console.log("  supervisor@ticketai.com   — Supervisor");
   console.log("  agent1@ticketai.com       — Agent");

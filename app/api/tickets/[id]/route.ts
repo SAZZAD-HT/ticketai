@@ -51,11 +51,19 @@ export async function PATCH(
   const body = await req.json();
   const data: Record<string, unknown> = {};
 
-  if (body.status !== undefined) data.status = body.status as Status;
+  if (body.status !== undefined) {
+    if (!Object.values(Status).includes(body.status)) {
+      return NextResponse.json({ error: "Invalid status" }, { status: 400 });
+    }
+    data.status = body.status as Status;
+  }
 
   if (body.agentId !== undefined) {
     if (role !== "SUPERVISOR" && role !== "ADMIN") {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    }
+    if (body.agentId !== null && typeof body.agentId !== "string") {
+      return NextResponse.json({ error: "Invalid agent" }, { status: 400 });
     }
     data.agentId = body.agentId;
   }
