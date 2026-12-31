@@ -56,16 +56,6 @@ export default function LoginPage() {
       <p className="mt-4 text-sm text-gray-500 text-center">
         No account? <Link href="/register" className="text-indigo-600 hover:underline">Create one</Link>
       </p>
-
-      <div className="mt-6 pt-4 border-t border-gray-100">
-        <p className="text-xs text-gray-400 font-medium mb-2">Demo accounts (password: password123)</p>
-        <div className="space-y-1 text-xs text-gray-500">
-          <p>admin@ticketai.com — Admin</p>
-          <p>supervisor@ticketai.com — Supervisor</p>
-          <p>agent1@ticketai.com — Agent</p>
-          <p>customer1@ticketai.com — Customer</p>
-        </div>
-      </div>
     </div>
   );
 }
